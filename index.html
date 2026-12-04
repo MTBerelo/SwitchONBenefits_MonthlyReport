@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Vodacom report</title>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-k="t000"></title>
+<link href="https://fonts.googleapis.com/" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --accent:       #1920F3;
+  --accent-lt:    #0ADBFF;
+  --accent-pale:  #F0F2FF;
+  --black-beauty: #1C1C1E;
+  --body-text:    #222222;
+  --secondary:    #444444;
+  --caption:      #6B6B6B;
+  --blue-grey:    #D2D2E4;
+  --grey-fill:    #ECECEC;
+  --page-bg:      #F0F0F0;
+  --white:        #FFFFFF;
+  --green-ok:     #16A34A;
+  --red-dn:       #DC2626;
+  --amber:        #D97706;
+  --amber-lt:     #FEF3C7;
+  --orange:       #EA580C;
+  --orange-lt:    #FFF8F5;
+}
+html { scroll-behavior: smooth; background: var(--page-bg); }
+body { font-family: 'Montserrat', sans-serif; background: var(--page-bg); color: var(--body-text); overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 52px;
+  background: var(--white); border-bottom: 1.5px solid var(--accent);
+  box-shadow: 0 2px 16px rgba(25,32,243,0.07);
+}
+.nav-brand { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+.nav-links { display: flex; gap: 0.2rem; }
+.nav-links a { font-size: 0.68rem; font-weight: 600; color: var(--caption); text-decoration: none; padding: 0.3rem 0.7rem; border-radius: 4px; transition: all 0.15s; }
+.nav-links a:hover, .nav-links a.active { color: var(--accent); background: var(--accent-pale); }
+.nav-date { font-size: 0.68rem; color: var(--caption); font-weight: 600; letter-spacing: 0.04em; }
+
+section { min-height: 100vh; padding: 5.5rem 4rem 4rem; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+section + section { border-top: 1px solid var(--blue-grey); }
+#cover       { background: linear-gradient(135deg, #1920F3 0%, #0ADBFF 100%); min-height: 100vh; }
+#exec        { background: var(--white); }
+#metrics     { background: #F8F9FF; }
+#channels    { background: var(--white); }
+#competition { background: #F8F9FF; }
+#passive     { background: var(--white); }
+#ga          { background: #F8F9FF; }
+
+.cover-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 1.4rem; opacity:0; animation: fadeUp 0.6s 0.1s ease forwards; }
+.cover-title { font-size: clamp(3.5rem,7vw,6rem); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; color: var(--white); margin-bottom: 0.4rem; opacity:0; animation: fadeUp 0.6s 0.22s ease forwards; }
+.cover-title-sub { font-size: clamp(1.6rem,3.5vw,3rem); font-weight: 300; color: rgba(255,255,255,0.72); letter-spacing: -0.01em; margin-bottom: 2.2rem; opacity:0; animation: fadeUp 0.6s 0.34s ease forwards; }
+.cover-pill { display: inline-flex; align-items: center; gap: 1rem; padding: 0.55rem 1.4rem; border-radius: 100px; border: 1.5px solid rgba(255,255,255,0.35); font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.82); letter-spacing: 0.06em; opacity:0; animation: fadeUp 0.6s 0.46s ease forwards; width: fit-content; }
+.cover-pill-sep { opacity: 0.4; }
+.cover-by { position: absolute; bottom: 3rem; left: 4rem; font-size: 0.68rem; font-weight: 500; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; }
+.cover-wordmark { position: absolute; bottom: 3rem; right: 4rem; font-size: 0.68rem; font-weight: 800; color: rgba(255,255,255,0.35); letter-spacing: 0.28em; }
+
+.s-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.s-title { font-size: clamp(1.7rem,3.5vw,2.6rem); font-weight: 800; letter-spacing: -0.02em; color: var(--black-beauty); margin-bottom: 0.3rem; }
+.s-sub { font-size: 0.84rem; font-weight: 400; color: var(--caption); margin-bottom: 2rem; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--blue-grey); border-radius: 10px; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.kpi-card { background: var(--white); padding: 1.4rem 1.5rem; position: relative; overflow: hidden; transition: background 0.2s; }
+.kpi-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background: var(--accent); }
+.kpi-card:hover { background: var(--accent-pale); }
+.kpi-label { font-size: 0.68rem; font-weight: 600; color: var(--caption); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+.kpi-value { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; color: var(--black-beauty); margin-bottom: 0.3rem; }
+.kpi-delta { font-size: 0.72rem; font-weight: 600; }
+.kpi-delta.up { color: var(--green-ok); }
+.kpi-delta.dn { color: var(--red-dn); }
+.kpi-delta.neutral { color: var(--caption); }
+.kpi-subdelta { font-size: 0.66rem; font-weight: 600; color: var(--green-ok); margin-top: 0.15rem; }
+
+.narr-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.narr { background: var(--white); padding: 1.2rem 1.3rem 1.2rem 1.4rem; border-radius: 8px; position: relative; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; }
+.narr:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.narr::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; }
+.narr.win::before   { background: var(--green-ok); }
+.narr.watch::before { background: var(--amber); }
+.narr-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.narr.win .narr-tag   { color: var(--green-ok); }
+.narr.watch .narr-tag { color: var(--amber); }
+.narr-body { font-size: 0.81rem; line-height: 1.62; color: var(--secondary); font-weight: 400; }
+.narr-body strong { color: var(--black-beauty); font-weight: 700; }
+
+.focus-block { background: var(--accent-pale); border: 1px solid rgba(25,32,243,0.18); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.4rem; font-size: 0.82rem; line-height: 1.65; color: var(--secondary); }
+.focus-block strong { color: var(--black-beauty); font-weight: 700; }
+.focus-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+
+.context-block { background: var(--accent-pale); border: 1px solid rgba(25,32,243,0.15); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1rem 1.3rem; margin-bottom: 1.8rem; font-size: 0.82rem; line-height: 1.65; color: var(--secondary); }
+.context-block strong { color: var(--black-beauty); font-weight: 700; }
+.context-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.35rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+thead tr { background: var(--accent); }
+th { padding: 0.58rem 0.85rem; text-align: center; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; color: var(--white); }
+th:first-child { text-align: left; }
+td { padding: 0.46rem 0.85rem; text-align: center; border-bottom: 1px solid var(--grey-fill); color: var(--secondary); font-weight: 400; }
+td:first-child { text-align: left; color: var(--body-text); }
+tr:nth-child(even) td { background: #F8F9FF; }
+tr:hover td { background: var(--accent-pale); }
+.bold-row td { color: var(--black-beauty); font-weight: 700; }
+.up { color: var(--green-ok); font-weight: 700; }
+.dn { color: var(--red-dn); font-weight: 700; }
+.neutral-val { color: var(--caption); font-weight: 600; }
+
+.metrics-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.metrics-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+.bar-chart { display: flex; flex-direction: column; gap: 0.55rem; }
+.bar-row { display: flex; align-items: center; gap: 0.75rem; }
+.bar-month { font-size: 0.68rem; color: var(--caption); min-width: 2.2rem; font-weight: 600; }
+.bar-track { flex: 1; height: 22px; background: var(--grey-fill); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent); display: flex; align-items: center; padding-left: 8px; font-size: 0.67rem; font-weight: 700; color: var(--white); }
+.bar-fill.cur { background: #0F16CC; }
+.bar-fill.rec { background: #15803D; }
+.bar-val { font-size: 0.7rem; color: var(--accent); min-width: 3.8rem; text-align: right; font-weight: 700; }
+.bar-val.rec { color: var(--green-ok); font-weight: 800; }
+
+.donut-wrap { display: flex; align-items: center; gap: 2rem; }
+.donut-legend { display: flex; flex-direction: column; gap: 0.5rem; }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--secondary); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.legend-val { font-weight: 700; color: var(--black-beauty); margin-left: auto; min-width: 3rem; text-align: right; }
+
+.conv-section { background: var(--white); border-radius: 10px; padding: 1.4rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.conv-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem; }
+.conv-channel { font-size: 0.85rem; font-weight: 700; color: var(--black-beauty); }
+.conv-rate { font-size: 1.15rem; font-weight: 800; color: var(--black-beauty); }
+.conv-delta { font-size: 0.7rem; font-weight: 600; }
+.conv-track { height: 6px; background: var(--grey-fill); border-radius: 3px; overflow: hidden; margin-bottom: 0.3rem; }
+.conv-fill { height: 100%; border-radius: 3px; }
+.conv-meta { font-size: 0.68rem; color: var(--caption); margin-top: 0.2rem; }
+.conv-divider { height: 1px; background: var(--grey-fill); margin: 1rem 0; }
+.conv-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.conv-stat-label { font-size: 0.63rem; color: var(--caption); font-weight: 600; margin-bottom: 0.15rem; }
+.conv-stat-val { font-size: 0.9rem; font-weight: 700; color: var(--black-beauty); }
+
+.comp-header-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.comp-type-header td { font-weight: 700; color: var(--black-beauty); background: var(--accent-pale) !important; }
+.comp-total td { background: var(--accent) !important; font-weight: 700; color: var(--white) !important; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--blue-grey); border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+.stat-card { background: var(--white); padding: 1.1rem 1.2rem; transition: background 0.15s; }
+.stat-card:hover { background: var(--accent-pale); }
+.stat-label { font-size: 0.66rem; color: var(--caption); margin-bottom: 0.3rem; font-weight: 600; }
+.stat-value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--black-beauty); }
+.stat-delta { font-size: 0.68rem; margin-top: 0.2rem; font-weight: 600; }
+.stat-delta.up { color: var(--green-ok); }
+.stat-delta.dn { color: var(--red-dn); }
+.stat-delta.neutral { color: var(--caption); }
+
+.record-badge { display: inline-block; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--green-ok); color: var(--white); padding: 0.15rem 0.45rem; border-radius: 4px; margin-left: 0.35rem; vertical-align: middle; }
+
+.report-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1.5px solid var(--accent); display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--caption); font-weight: 600; letter-spacing: 0.04em; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1100px) {
+  .kpi-grid, .stat-grid { grid-template-columns: repeat(2,1fr); }
+  .narr-grid, .metrics-2col, .comp-header-row, .metrics-3col { grid-template-columns: 1fr; }
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--blue-grey); border-radius: 2px; }
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-brand">Switch On Benefits</div>
+<div class="nav-links">
+<a href="#cover">Overview</a>
+<a href="#exec">Summary</a>
+<a href="#metrics">Metrics</a>
+<a href="#weekly">Web Deals</a>
+<a href="#channels">Channels</a>
+<a href="#competition">Competition</a>
+<a href="#passive">Users</a>
+<a href="#ga">Analytics</a>
+</div>
+<div class="nav-date" data-k="t001"></div>
+</nav>
+<!-- COVER -->
+<section id="cover">
+<div class="cover-eyebrow" data-k="t002"></div>
+<div class="cover-title" data-k="t003"></div>
+<div class="cover-title-sub" data-k="t004"></div>
+<div class="cover-pill">Benefits <span class="cover-pill-sep">·</span> Rewards <span class="cover-pill-sep">·</span> Loyalty</div>
+<div class="cover-by">Prepared by Berelo · Confidential</div>
+<div class="cover-wordmark">SWITCHONBENEFITS</div>
+</section>
+<!-- EXECUTIVE SUMMARY -->
+<section id="exec">
+<div class="s-label reveal" data-k="t005"></div>
+<div class="s-title reveal" data-k="t006"></div>
+<div class="s-sub reveal" data-k="t007"></div>
+<div class="kpi-grid reveal">
+<div class="kpi-card" data-kpi="0"></div>
+<div class="kpi-card" data-kpi="1"></div>
+<div class="kpi-card" data-kpi="2"></div>
+<div class="kpi-card" data-kpi="3"></div>
+</div>
+<div class="narr-grid reveal">
+<div class="narr win">
+<div class="narr-tag">Win</div>
+<div class="narr-body" data-k="t008"></div>
+</div>
+<div class="narr win">
+<div class="narr-tag">Win</div>
+<div class="narr-body" data-k="t009"></div>
+</div>
+<div class="narr watch">
+<div class="narr-tag">To Note</div>
+<div class="narr-body" data-k="t010"></div>
+</div>
+</div>
+<div class="focus-block reveal"><div class="focus-label">Delivered in November</div><div data-delivered=""></div></div>
+</section>
+<!-- ENGAGEMENT METRICS -->
+<section id="metrics">
+<div class="s-label reveal" data-k="t011"></div>
+<div class="s-title reveal" data-k="t012"></div>
+<div class="s-sub reveal" data-k="t013"></div>
+<div class="context-block reveal"><span class="context-label" data-k="t015"></span><span data-k="t014"></span></div>
+<div class="metrics-2col">
+<div class="reveal">
+<div style="margin-bottom:1.5rem">
+<div class="s-label" data-k="t016" style="margin-bottom:0.5rem"></div>
+<table data-table="0"></table>
+</div>
+<div style="margin-bottom:1.5rem">
+<div class="s-label" data-k="t017" style="margin-bottom:0.5rem"></div>
+<table data-table="1"></table>
+</div>
+<div style="margin-bottom:1.5rem">
+<div class="s-label" data-k="t018" style="margin-bottom:0.5rem"></div>
+<table data-table="2"></table>
+</div>
+</div>
+<div class="reveal">
+<div class="s-label" data-k="t019" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="0" style="margin-bottom:1.5rem"></div>
+<div style="margin-bottom:1.5rem">
+<div class="s-label" data-k="t020" style="margin-bottom:0.5rem"></div>
+<table data-table="3"></table>
+</div>
+<div class="s-label" data-k="t021" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="1"></div>
+</div>
+</div>
+</section>
+<!-- WEEKLY VIEW -->
+<section id="weekly">
+<div class="s-label reveal" data-k="t022"></div>
+<div class="s-title reveal" data-k="t023"></div>
+<div class="s-sub reveal" data-k="t024"></div>
+<div class="context-block reveal"><span class="context-label" data-k="t026"></span><span data-k="t025"></span></div>
+<div class="metrics-2col">
+<div class="reveal">
+<div class="s-label" data-k="t027" style="margin-bottom:0.5rem"></div>
+<table data-weekly=""></table>
+</div>
+<div class="reveal">
+<div class="s-label" data-k="t028" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="2"></div>
+</div>
+</div>
+</section>
+<!-- CHANNEL PERFORMANCE -->
+<section id="channels">
+<div class="s-label reveal" data-k="t029"></div>
+<div class="s-title reveal" data-k="t030"></div>
+<div class="s-sub reveal" data-k="t031"></div>
+<div class="context-block reveal"><span class="context-label" data-k="t033"></span><span data-k="t032"></span></div>
+<div class="metrics-3col reveal">
+<div class="conv-section">
+<div class="conv-header">
+<div class="conv-channel">USSD</div>
+<div><span class="conv-rate" data-k="t034"></span> <span class="conv-delta up" data-k="t035"></span></div>
+</div>
+<div class="conv-track"><div class="conv-fill" style="background:var(--accent)"></div></div>
+<div class="conv-meta" data-k="t036"></div>
+<div class="conv-divider"></div>
+<div class="conv-stats">
+<div><div class="conv-stat-label" data-k="t037"></div><div class="conv-stat-val" data-k="t038"></div></div>
+<div><div class="conv-stat-label" data-k="t039"></div><div class="conv-stat-val" data-k="t040" style="color:var(--green-ok)"></div></div>
+<div><div class="conv-stat-label" data-k="t041"></div><div class="conv-stat-val" data-k="t042"></div></div>
+<div><div class="conv-stat-label" data-k="t043"></div><div class="conv-stat-val" data-k="t044" style="color:var(--green-ok)"></div></div>
+</div>
+</div>
+<div class="conv-section">
+<div class="conv-header">
+<div class="conv-channel">Web</div>
+<div><span class="conv-rate" data-k="t045"></span> <span class="conv-delta dn" data-k="t046"></span></div>
+</div>
+<div class="conv-track"><div class="conv-fill" style="background:#C4B5FD"></div></div>
+<div class="conv-meta" data-k="t047"></div>
+<div class="conv-divider"></div>
+<div class="conv-stats">
+<div><div class="conv-stat-label" data-k="t048"></div><div class="conv-stat-val" data-k="t049"></div></div>
+<div><div class="conv-stat-label" data-k="t050"></div><div class="conv-stat-val" data-k="t051" style="color:var(--red-dn)"></div></div>
+<div><div class="conv-stat-label" data-k="t052"></div><div class="conv-stat-val" data-k="t053"></div></div>
+<div><div class="conv-stat-label" data-k="t054"></div><div class="conv-stat-val" data-k="t055" style="color:var(--red-dn)"></div></div>
+</div>
+</div>
+<div class="conv-section">
+<div class="conv-header">
+<div class="conv-channel">Mini App</div>
+<div><span class="conv-rate" data-k="t056"></span> <span class="conv-delta dn" data-k="t057"></span></div>
+</div>
+<div class="conv-track"><div class="conv-fill" style="background:var(--accent-lt)"></div></div>
+<div class="conv-meta" data-k="t058"></div>
+<div class="conv-divider"></div>
+<div class="conv-stats">
+<div><div class="conv-stat-label" data-k="t059"></div><div class="conv-stat-val" data-k="t060"></div></div>
+<div><div class="conv-stat-label" data-k="t061"></div><div class="conv-stat-val" data-k="t062" style="color:var(--red-dn)"></div></div>
+<div><div class="conv-stat-label" data-k="t063"></div><div class="conv-stat-val" data-k="t064"></div></div>
+<div><div class="conv-stat-label" data-k="t065"></div><div class="conv-stat-val" data-k="t066" style="color:var(--green-ok)"></div></div>
+</div>
+</div>
+</div>
+<div class="reveal" style="display:flex;gap:3rem;align-items:flex-start;margin-top:1.5rem">
+<div>
+<div class="s-label" data-k="t067" style="margin-bottom:1rem"></div>
+<div class="donut-wrap" data-donut=""></div>
+</div>
+<div style="flex:1">
+<div class="s-label" data-k="t068" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="3"></div>
+</div>
+</div>
+</section>
+<!-- COMPETITION -->
+<section id="competition">
+<div class="s-label reveal" data-k="t069"></div>
+<div class="s-title reveal" data-k="t070"></div>
+<div class="s-sub reveal" data-k="t071"></div>
+<div class="comp-header-row reveal">
+<div>
+<div class="s-label" data-k="t072" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="4"></div>
+</div>
+<div class="context-block" style="margin-bottom:0"><span class="context-label" data-k="t074"></span><span data-k="t073"></span></div>
+</div>
+<div class="reveal">
+<table data-table="4"></table>
+</div>
+</section>
+<!-- PASSIVE ENGAGEMENTS -->
+<section id="passive">
+<div class="s-label reveal" data-k="t075"></div>
+<div class="s-title reveal" data-k="t076"></div>
+<div class="s-sub reveal" data-k="t077"></div>
+<div class="context-block reveal"><span class="context-label" data-k="t079"></span><span data-k="t078"></span></div>
+<div class="metrics-2col reveal">
+<div>
+<div class="s-label" data-k="t080" style="margin-bottom:0.6rem"></div>
+<table data-table="5"></table>
+<div data-k="t081" style="font-size:0.68rem;color:var(--caption);margin-top:0.5rem;line-height:1.5"></div>
+</div>
+<div>
+<div class="s-label" data-k="t082" style="margin-bottom:0.6rem"></div>
+<div class="bar-chart" data-chart="5"></div>
+</div>
+</div>
+</section>
+<!-- GOOGLE ANALYTICS -->
+<section id="ga">
+<div class="s-label reveal" data-k="t083"></div>
+<div class="s-title reveal" data-k="t084"></div>
+<div class="s-sub reveal" data-k="t085"></div>
+<div class="context-block reveal"><span class="context-label" data-k="t087"></span><span data-k="t086"></span></div>
+<div class="stat-grid reveal">
+<div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value" data-k="t088"></div><div class="stat-delta dn" data-k="t089"></div></div>
+<div class="stat-card"><div class="stat-label">New Users</div><div class="stat-value" data-k="t090"></div><div class="stat-delta dn" data-k="t091"></div></div>
+<div class="stat-card"><div class="stat-label">Sessions</div><div class="stat-value" data-k="t092"></div><div class="stat-delta dn" data-k="t093"></div></div>
+<div class="stat-card"><div class="stat-label">Checkouts</div><div class="stat-value" data-k="t094"></div><div class="stat-delta dn" data-k="t095"></div></div>
+<div class="stat-card"><div class="stat-label">Conversion Rate</div><div class="stat-value" data-k="t096"></div><div class="stat-delta dn" data-k="t097"></div></div>
+<div class="stat-card"><div class="stat-label">Session Duration</div><div class="stat-value" data-k="t098"></div><div class="stat-delta dn" data-k="t099"></div></div>
+<div class="stat-card"><div class="stat-label">Catalogue Views</div><div class="stat-value" data-k="t100" style="color:var(--caption);font-size:1rem;padding-top:0.2rem"></div><div class="stat-delta neutral" data-k="t101"></div></div>
+<div class="stat-card"><div class="stat-label">Partner Page Views</div><div class="stat-value" data-k="t102" style="color:var(--caption);font-size:1rem;padding-top:0.2rem"></div><div class="stat-delta neutral" data-k="t103"></div></div>
+</div>
+<div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+<div class="narr watch">
+<div class="narr-tag">To Watch</div>
+<div class="narr-body" data-k="t104"></div>
+</div>
+<div class="narr watch">
+<div class="narr-tag">Data Gap</div>
+<div class="narr-body" data-k="t105"></div>
+</div>
+</div>
+<div class="report-footer reveal">
+<div data-k="t106"></div>
+<div data-k="t107"></div>
+</div>
+</section>
+<script id="report-data" type="application/json">
+{
+  "client": "Vodacom",
+  "campaign": "SwitchON Benefits Engagement Report",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-23"
+  },
+  "kpis": [
+    {
+      "id": "active_engagements",
+      "label": "Total active engagements",
+      "value": 151276,
+      "change": "−12.1% vs Oct (daily avg)",
+      "direction": "dn",
+      "note": "6,577 per day vs 7,483 in October"
+    },
+    {
+      "id": "subscriptions",
+      "label": "Overall subscriptions",
+      "value": 7032,
+      "change": "−7.4% vs Oct (daily avg)",
+      "direction": "dn",
+      "note": "306 per day · Mini App confirms +26.4%"
+    },
+    {
+      "id": "deal_coupon_claims",
+      "label": "Deal & coupon claims",
+      "value": 34600,
+      "change": "−8.9% vs Oct (daily avg)",
+      "direction": "dn",
+      "note": "1,504 per day · coupons +7.2%, deals −19.8%"
+    },
+    {
+      "id": "competition_engagements",
+      "label": "Competition engagements",
+      "value": 52956,
+      "change": "−26.2% vs Oct (daily avg)",
+      "direction": "dn",
+      "note": "2,302 per day vs 3,118 in October"
+    }
+  ],
+  "weekly": {
+    "columns": [
+      "Week",
+      "USSD deal claims",
+      "Web deal claims",
+      "Mini App deal claims",
+      "Web subscription initiations",
+      "Mini App subscription initiations"
+    ],
+    "rows": [
+      [
+        "18–24 Oct",
+        912,
+        104,
+        22,
+        265,
+        293
+      ],
+      [
+        "25–31 Oct",
+        775,
+        22,
+        8,
+        123,
+        303
+      ],
+      [
+        "1–7 Nov",
+        687,
+        9,
+        3,
+        62,
+        35
+      ],
+      [
+        "8–14 Nov",
+        781,
+        6,
+        5,
+        17,
+        192
+      ],
+      [
+        "15–23 Nov",
+        840,
+        9,
+        6,
+        36,
+        385
+      ]
+    ]
+  },
+  "tables": [
+    {
+      "columns": [
+        "Metric",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov (1–23)",
+        "vs Oct / day"
+      ],
+      "rows": [
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "Overall Deal Claims"
+            },
+            {
+              "v": 43433
+            },
+            {
+              "v": 58413
+            },
+            {
+              "v": 30476
+            },
+            {
+              "v": 18141
+            },
+            {
+              "v": "−19.8%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  USSD Deal Claims"
+            },
+            {
+              "v": 32695
+            },
+            {
+              "v": 47371
+            },
+            {
+              "v": 27290
+            },
+            {
+              "v": 17843
+            },
+            {
+              "v": "−11.9%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Web Deal Claims"
+            },
+            {
+              "v": 10107
+            },
+            {
+              "v": 10642
+            },
+            {
+              "v": 2626
+            },
+            {
+              "v": 183
+            },
+            {
+              "v": "−90.6%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Mini App Deal Claims"
+            },
+            {
+              "v": 631
+            },
+            {
+              "v": 400
+            },
+            {
+              "v": 560
+            },
+            {
+              "v": 115
+            },
+            {
+              "v": "−72.3%",
+              "c": "dn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        "Metric",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov (1–23)",
+        "vs Oct / day"
+      ],
+      "rows": [
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "Overall Coupon Claims"
+            },
+            {
+              "v": 23750
+            },
+            {
+              "v": 23276
+            },
+            {
+              "v": 20696
+            },
+            {
+              "v": 16459
+            },
+            {
+              "v": "+7.2%",
+              "c": "up"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  USSD Coupon Claims"
+            },
+            {
+              "v": 17381
+            },
+            {
+              "v": 19475
+            },
+            {
+              "v": 17735
+            },
+            {
+              "v": 14651
+            },
+            {
+              "v": "+11.3%",
+              "c": "up"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Web Coupon Claims"
+            },
+            {
+              "v": 4362
+            },
+            {
+              "v": 1495
+            },
+            {
+              "v": 1210
+            },
+            {
+              "v": 582
+            },
+            {
+              "v": "−35.2%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Mini App Coupon Claims"
+            },
+            {
+              "v": 2007
+            },
+            {
+              "v": 2306
+            },
+            {
+              "v": 1751
+            },
+            {
+              "v": 1226
+            },
+            {
+              "v": "−5.6%",
+              "c": "dn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        "Type",
+        "Sep",
+        "Oct",
+        "Nov (1–22)",
+        "vs Oct / day"
+      ],
+      "rows": [
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Cash Advance"
+            },
+            {
+              "v": 38182
+            },
+            {
+              "v": 36735
+            },
+            {
+              "v": 28368
+            },
+            {
+              "v": "+8.8%",
+              "c": "up"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Buy Vouchers"
+            },
+            {
+              "v": 44445
+            },
+            {
+              "v": 37184
+            },
+            {
+              "v": 28320
+            },
+            {
+              "v": "+7.3%",
+              "c": "up"
+            }
+          ]
+        },
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "Total Vodacom Offers"
+            },
+            {
+              "v": 82627
+            },
+            {
+              "v": 73919
+            },
+            {
+              "v": 56688
+            },
+            {
+              "v": "+8.1%",
+              "c": "up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        "Channel",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov (1–23)",
+        "vs Oct"
+      ],
+      "rows": [
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "USSD"
+            },
+            {
+              "v": "75.3%"
+            },
+            {
+              "v": "81.1%"
+            },
+            {
+              "v": "89.5%"
+            },
+            {
+              "v": "98.4%"
+            },
+            {
+              "v": "+8.8 pp"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Web"
+            },
+            {
+              "v": "23.3%"
+            },
+            {
+              "v": "18.2%"
+            },
+            {
+              "v": "8.6%"
+            },
+            {
+              "v": "1.0%"
+            },
+            {
+              "v": "-7.6 pp"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Mini App"
+            },
+            {
+              "v": "1.5%"
+            },
+            {
+              "v": "0.7%"
+            },
+            {
+              "v": "1.8%"
+            },
+            {
+              "v": "0.6%"
+            },
+            {
+              "v": "-1.2 pp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        "Competition / Channel",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov (1–23)",
+        "vs Oct / day"
+      ],
+      "rows": [
+        {
+          "class": "comp-type-header",
+          "cells": [
+            {
+              "v": "Freemium Spin2Win"
+            },
+            {
+              "v": 24827
+            },
+            {
+              "v": 60479
+            },
+            {
+              "v": 66576
+            },
+            {
+              "v": 45684
+            },
+            {
+              "v": "−7.5%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  USSD"
+            },
+            {
+              "v": 10326
+            },
+            {
+              "v": 42247
+            },
+            {
+              "v": 42151
+            },
+            {
+              "v": 30503
+            },
+            {
+              "v": "−2.5%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Web"
+            },
+            {
+              "v": 4794
+            },
+            {
+              "v": 7884
+            },
+            {
+              "v": 9529
+            },
+            {
+              "v": 3198
+            },
+            {
+              "v": "−54.8%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Mini App"
+            },
+            {
+              "v": 9707
+            },
+            {
+              "v": 10348
+            },
+            {
+              "v": 14896
+            },
+            {
+              "v": 11983
+            },
+            {
+              "v": "+8.4%",
+              "c": "up"
+            }
+          ]
+        },
+        {
+          "class": "comp-type-header",
+          "cells": [
+            {
+              "v": "Liquor Premium"
+            },
+            {
+              "v": 21062
+            },
+            {
+              "v": 22640
+            },
+            {
+              "v": 15532
+            },
+            {
+              "v": 3954
+            },
+            {
+              "v": "−65.7%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  USSD"
+            },
+            {
+              "v": 12761
+            },
+            {
+              "v": 11925
+            },
+            {
+              "v": 6389
+            },
+            {
+              "v": 1777
+            },
+            {
+              "v": "−62.5%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Web"
+            },
+            {
+              "v": 3417
+            },
+            {
+              "v": 5298
+            },
+            {
+              "v": 4108
+            },
+            {
+              "v": 511
+            },
+            {
+              "v": "−83.2%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Mini App"
+            },
+            {
+              "v": 4884
+            },
+            {
+              "v": 5417
+            },
+            {
+              "v": 5035
+            },
+            {
+              "v": 1666
+            },
+            {
+              "v": "−55.4%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "comp-type-header",
+          "cells": [
+            {
+              "v": "Shoprite Premium"
+            },
+            {
+              "v": 20648
+            },
+            {
+              "v": 16796
+            },
+            {
+              "v": 14544
+            },
+            {
+              "v": 3318
+            },
+            {
+              "v": "−69.3%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  USSD"
+            },
+            {
+              "v": 8970
+            },
+            {
+              "v": 5710
+            },
+            {
+              "v": 4971
+            },
+            {
+              "v": 1101
+            },
+            {
+              "v": "−70.1%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Web"
+            },
+            {
+              "v": 4679
+            },
+            {
+              "v": 5392
+            },
+            {
+              "v": 4306
+            },
+            {
+              "v": 548
+            },
+            {
+              "v": "−82.8%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "  Mini App"
+            },
+            {
+              "v": 6999
+            },
+            {
+              "v": 5694
+            },
+            {
+              "v": 5267
+            },
+            {
+              "v": 1669
+            },
+            {
+              "v": "−57.3%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "comp-total",
+          "cells": [
+            {
+              "v": "Total"
+            },
+            {
+              "v": 66537
+            },
+            {
+              "v": 99915
+            },
+            {
+              "v": 96652
+            },
+            {
+              "v": 52956
+            },
+            {
+              "v": "−26.2%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        "Metric",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov (1–23)",
+        "vs Oct / day"
+      ],
+      "rows": [
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Active Login Web Users"
+            },
+            {
+              "v": 9330
+            },
+            {
+              "v": 11784
+            },
+            {
+              "v": 11859
+            },
+            {
+              "v": 4179
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Total Active Unique Web Users"
+            },
+            {
+              "v": 108011
+            },
+            {
+              "v": 44214
+            },
+            {
+              "v": 54867
+            },
+            {
+              "v": 30484
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Active USSD Users"
+            },
+            {
+              "v": 170285
+            },
+            {
+              "v": 198647
+            },
+            {
+              "v": 177922
+            },
+            {
+              "v": 138263
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        },
+        {
+          "class": "",
+          "cells": [
+            {
+              "v": "Active Mini App Users"
+            },
+            {
+              "v": 15469
+            },
+            {
+              "v": 15180
+            },
+            {
+              "v": 36098
+            },
+            {
+              "v": 30924
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        },
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "Total Active Users"
+            },
+            {
+              "v": 293765
+            },
+            {
+              "v": 258041
+            },
+            {
+              "v": 268887
+            },
+            {
+              "v": 199671
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        },
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "New Members"
+            },
+            {
+              "v": 89166
+            },
+            {
+              "v": 98270
+            },
+            {
+              "v": 106704
+            },
+            {
+              "v": 78898
+            },
+            {
+              "v": "−0.3%",
+              "c": "dn"
+            }
+          ]
+        },
+        {
+          "class": "bold-row",
+          "cells": [
+            {
+              "v": "Total Passive Engagements"
+            },
+            {
+              "v": 382931
+            },
+            {
+              "v": 356311
+            },
+            {
+              "v": 375591
+            },
+            {
+              "v": 278569
+            },
+            {
+              "v": "Period total",
+              "c": "neutral-val"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "labelStyle": "",
+      "rows": [
+        [
+          "Jul",
+          1345,
+          ""
+        ],
+        [
+          "Aug",
+          1401,
+          ""
+        ],
+        [
+          "Sep",
+          1947,
+          ""
+        ],
+        [
+          "Oct",
+          983,
+          ""
+        ],
+        [
+          "Nov",
+          789,
+          "cur"
+        ]
+      ]
+    },
+    {
+      "labelStyle": "",
+      "rows": [
+        [
+          "Jul",
+          7689,
+          ""
+        ],
+        [
+          "Aug",
+          6957,
+          ""
+        ],
+        [
+          "Sep",
+          9173,
+          ""
+        ],
+        [
+          "Oct",
+          7483,
+          ""
+        ],
+        [
+          "Nov",
+          6577,
+          "cur"
+        ]
+      ]
+    },
+    {
+      "labelStyle": "width:11rem;white-space:nowrap",
+      "rows": [
+        [
+          "17 Oct Sat",
+          125,
+          ""
+        ],
+        [
+          "18 Oct Sun",
+          194,
+          ""
+        ],
+        [
+          "19 Oct Mon",
+          96,
+          ""
+        ],
+        [
+          "20 Oct Tue",
+          55,
+          ""
+        ],
+        [
+          "21 Oct Wed",
+          71,
+          ""
+        ],
+        [
+          "22 Oct Thu",
+          122,
+          ""
+        ],
+        [
+          "23 Oct Fri",
+          149,
+          ""
+        ],
+        [
+          "24 Oct Sat",
+          44,
+          ""
+        ],
+        [
+          "25 Oct Sun",
+          33,
+          ""
+        ],
+        [
+          "26 Oct Mon",
+          50,
+          ""
+        ],
+        [
+          "27 Oct Tue · Premium Paused live",
+          13,
+          "cur"
+        ],
+        [
+          "28 Oct Wed",
+          20,
+          "cur"
+        ],
+        [
+          "29 Oct Thu",
+          17,
+          "cur"
+        ],
+        [
+          "30 Oct Fri",
+          11,
+          "cur"
+        ],
+        [
+          "31 Oct Sat",
+          12,
+          "cur"
+        ]
+      ]
+    },
+    {
+      "labelStyle": "",
+      "rows": [
+        [
+          "Jul",
+          411,
+          ""
+        ],
+        [
+          "Aug",
+          393,
+          ""
+        ],
+        [
+          "Sep",
+          366,
+          ""
+        ],
+        [
+          "Oct",
+          330,
+          ""
+        ],
+        [
+          "Nov",
+          306,
+          "cur"
+        ]
+      ]
+    },
+    {
+      "labelStyle": "",
+      "rows": [
+        [
+          "Jul",
+          2895,
+          ""
+        ],
+        [
+          "Aug",
+          2146,
+          ""
+        ],
+        [
+          "Sep",
+          3330,
+          ""
+        ],
+        [
+          "Oct",
+          3118,
+          ""
+        ],
+        [
+          "Nov",
+          2302,
+          "cur"
+        ]
+      ]
+    },
+    {
+      "labelStyle": "",
+      "rows": [
+        [
+          "Jul",
+          3038,
+          ""
+        ],
+        [
+          "Aug",
+          2876,
+          ""
+        ],
+        [
+          "Sep",
+          3276,
+          ""
+        ],
+        [
+          "Oct",
+          3442,
+          ""
+        ],
+        [
+          "Nov",
+          3430,
+          "cur"
+        ]
+      ]
+    }
+  ],
+  "donut": {
+    "channels": [
+      [
+        "USSD",
+        4407,
+        "var(--accent)",
+        "#1920F3"
+      ],
+      [
+        "Web",
+        335,
+        "#C4B5FD",
+        "#C4B5FD"
+      ],
+      [
+        "Mini App",
+        2290,
+        "var(--accent-lt)",
+        "#0ADBFF"
+      ]
+    ],
+    "total": 7032
+  },
+  "text": {
+    "t000": "SOB: November 2026 (1–23 Nov, Month to Date)",
+    "t001": "November 2026 · 1–23 Nov (Month to Date)",
+    "t002": "Switch On Benefits · Engagement Report",
+    "t003": "November 2026",
+    "t004": "1–23 November · Month to Date",
+    "t005": "Executive Summary",
+    "t006": "November 2026 to date",
+    "t007": "1–23 November vs October 2026 (full month), compared on daily averages",
+    "t008": "Vodacom Offers stepped up to **56,688** over 22 days (2,577 a day, +8.1%), with Cash Advance at 28,368 (+8.8%) and Buy Vouchers at 28,320 (+7.3%). Coupon claims also rose to **16,459** (716 a day, +7.2%), led by USSD (+11.3% a day).",
+    "t009": "Mini App subscriptions kept growing: initiations reached **5,060** (+29.7% a day) and confirmed subscriptions **2,290** (+26.4% a day). USSD subscriptions held level at **4,407** (+0.3% a day) with conversion at 82.2%.",
+    "t010": "Web activity dropped sharply, with Web deal claims low since Premium Paused went live on 27 October (see the Web deal claims page). Subscription initiations were **876** (38 a day vs 130 in October, −70.8%), confirmed subscriptions −75.8% a day and conversion 38.2% (October 46.2%). Web deal claims were 183 (8 a day vs 85), which pulled overall deal claims down 19.8% a day. Premium competitions also fell sharply (Liquor −65.7%, Shoprite −69.3% a day) while Freemium held closer to October (−7.5%).",
+    "t011": "Engagement Metrics",
+    "t012": "5-Month View",
+    "t013": "Full months July to October, plus 1–23 November. Trends and changes use daily averages.",
+    "t014": "Overall deal claims were **18,141** over 23 days (789 a day), 19.8% below October's daily average and after a September peak of 1,947 a day. The channel mix has shifted: USSD now accounts for **98%** of deal claims (from 75% in August) as Web's share fell from 23% to 1%. Coupon claims rose to **16,459** (716 a day, +7.2%). Vodacom Offers cover 1–22 November and total **56,688** (2,577 a day, +8.1%): Cash Advance 28,368 and Buy Vouchers 28,320.",
+    "t015": "Context: Deal Activity Concentrating On USSD, Coupons Up",
+    "t016": "Deals",
+    "t017": "Coupons",
+    "t018": "Vodacom Offers (Nov: 1–22 Nov)",
+    "t019": "Deal claims: daily average, 5-month trend",
+    "t020": "Share of deal claims by channel",
+    "t021": "Overall active engagements: daily average, 5-month trend",
+    "t022": "Web Deal Claims",
+    "t023": "Web Deal Claims and Premium Paused",
+    "t024": "Daily averages, from the SOB admin Overview Report. Weeks from 18 October; 15–23 November is the November total less the two full weeks (9 days).",
+    "t025": "Web deal claims averaged **326** a day in August and **355** in September, then **102** a day across 1–17 October. They began falling on 24 October (44, from 149 the day before), ahead of Premium Paused going live on 27 October. Since go-live they have averaged **9** a day (27 October to 23 November), against **116** a day across 17–23 October. We believe Premium Paused is the main contributor to this sustained low. USSD deal claims stayed in a steady range, and Mini App activity dipped in the first week of November before recovering.",
+    "t026": "Context: Web Deal Claims Low Since Premium Paused Went Live",
+    "t027": "Daily average by week",
+    "t028": "Web deal claims per day, 17–31 October",
+    "t029": "Channel Performance",
+    "t030": "Subscriptions & Conversion",
+    "t031": "1–23 November 2026 vs October full month",
+    "t032": "Subscriptions reached **7,032** over 23 days (306 a day), 7.4% below October's daily average. Mini App grew: initiations reached 5,060 (220 a day, +29.7%) and confirmed subscriptions 2,290 (100 a day, +26.4%), although conversion eased to **45.3%** (−1.2pp). Web was the main drag: initiations were 876 (38 a day vs 130) and confirmed subscriptions were down 75.8% a day, with conversion at **38.2%** from 46.2%. USSD held level with 4,407 confirmed subscribers (192 a day, +0.3%) and conversion of **82.2%** (+0.2pp).",
+    "t033": "Context: Mini App Growing, Web Subscriptions Sharply Lower",
+    "t034": "82.16%",
+    "t035": "+0.2pp",
+    "t036": "Subscribe clicks: 5,364 · Confirmed: 4,407",
+    "t037": "Oct conv.",
+    "t038": "81.95%",
+    "t039": "Change vs Oct",
+    "t040": "+0.2pp",
+    "t041": "Confirmed subs (1–23 Nov)",
+    "t042": "4,407",
+    "t043": "Daily avg vs Oct",
+    "t044": "+0.3%",
+    "t045": "38.24%",
+    "t046": "−8.0pp",
+    "t047": "Initiations: 876 · Confirmed: 335",
+    "t048": "Oct conv.",
+    "t049": "46.21%",
+    "t050": "Change vs Oct",
+    "t051": "−8.0pp",
+    "t052": "Confirmed subs (1–23 Nov)",
+    "t053": "335",
+    "t054": "Daily avg vs Oct",
+    "t055": "−75.8%",
+    "t056": "45.26%",
+    "t057": "−1.2pp",
+    "t058": "Initiations: 5,060 · Confirmed: 2,290",
+    "t059": "Oct conv.",
+    "t060": "46.43%",
+    "t061": "Change vs Oct",
+    "t062": "−1.2pp",
+    "t063": "Confirmed subs (1–23 Nov)",
+    "t064": "2,290",
+    "t065": "Daily avg vs Oct",
+    "t066": "+26.4%",
+    "t067": "November subscription split (1–23 Nov)",
+    "t068": "Subscriptions: daily average, 5-month trend",
+    "t069": "Competition",
+    "t070": "Competition Engagements",
+    "t071": "52,956 total · 1–23 November",
+    "t072": "Total engagements: daily average, 5-month trend",
+    "t073": "Competition engagements totalled **52,956** (2,302 a day), 26.2% below October's daily average. Freemium Spin2Win recorded **45,684** (1,986 a day, −7.5%), with USSD at 30,503 (−2.5% a day). Liquor Premium moved −65.7% a day to **3,954** and Shoprite Premium −69.3% to **3,318**. The Premium Paused Implementation ran through November: premium users no longer access premium content while billing attempts happen and enter a paused state instead.",
+    "t074": "Competition Engagements: Month to Date",
+    "t075": "Platform Users",
+    "t076": "Passive Engagements & User Base",
+    "t077": "1–23 November 2026 vs October full month",
+    "t078": "New members totalled **78,898** (3,430 a day), 0.3% below October's daily rate. Active user counts are unique people over the period, so they are shown as period totals and are not compared with full months: **138,263** USSD, **30,924** Mini App and **4,179** Web login users so far, with **30,484** unique Web users.",
+    "t079": "Context: New Member Growth Steady",
+    "t080": "User breakdown: August to October (full months) vs 1–23 November",
+    "t081": "August is as published in the August report. August Web unique users (108,011), and the totals built on them, were under review at the time (GA4 anomaly).",
+    "t082": "New members: daily average, 5-month trend",
+    "t083": "Web Analytics",
+    "t084": "Google Analytics: November 2026",
+    "t085": "1–23 November vs October full month (daily averages)",
+    "t086": "Total Users were **30,484** (1,325 a day, −25.1% vs October) and Sessions **44,046** (1,915 a day, −26.0%). Checkouts were **630** (27 a day, −56.5%), taking conversion to **2.07%** from October's 3.56%. Average session duration was 1m 23s (October 1m 42s). Catalogue Views and Partner Page Views remain unavailable.",
+    "t087": "Context: Traffic and Conversion Lower",
+    "t088": "30,484",
+    "t089": "1,325 a day · −25.1% vs Oct",
+    "t090": "31,990",
+    "t091": "1,391 a day · −20.1% vs Oct",
+    "t092": "44,046",
+    "t093": "1,915 a day · −26.0% vs Oct",
+    "t094": "630",
+    "t095": "27 a day · −56.5% vs Oct",
+    "t096": "2.07%",
+    "t097": "−1.5pp vs Oct (3.56%)",
+    "t098": "1m 23s",
+    "t099": "vs Oct: 1m 42s (−19s)",
+    "t100": "Not available",
+    "t101": "Data gap since July",
+    "t102": "Not available",
+    "t103": "Data gap since July",
+    "t104": "Users and sessions per day are about a quarter below October's average (−25.1% and −26.0%), and checkouts per day fell 56.5%, so conversion eased to **2.07%**. This lines up with the lower Web subscription activity in the channel data.",
+    "t105": "Catalogue Views and Partner Page Views are still not available in the Looker Studio report. Resolving this gap would restore the full GA4 picture for Vodacom reporting.",
+    "t106": "Prepared by Berelo  ·  Switch On Benefits  ·  Confidential",
+    "t107": "November 2026 · 1–23 November Month-to-Date Report"
+  },
+  "delivered": [
+    "**Premium Paused Implementation:** Premium users can no longer access premium content while billing attempts happen and now enter a paused state. **Updated Ts&Cs page:** Implemented. **Security vulnerabilities:** Major focus on updating vulnerabilities ahead of the 1 December code freeze."
+  ]
+}
+</script><script>
+(function(){
+  var d=JSON.parse(document.getElementById('report-data').textContent);
+  function el(t,p,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;p.appendChild(e);return e}
+  function num(v){return typeof v==='number'?v.toLocaleString('en-US'):v}
+  function rich(e,s){e.textContent='';String(s).split('**').forEach(function(p,i){if(i%2)el('strong',e,p);else e.appendChild(document.createTextNode(p))})}
+  function each(q,f){[].forEach.call(document.querySelectorAll(q),f)}
+  each('[data-k]',function(e){rich(e,d.text[e.getAttribute('data-k')])});
+  each('[data-kpi]',function(c){var k=d.kpis[c.getAttribute('data-kpi')];
+    el('div',c,k.label,'kpi-label');el('div',c,num(k.value),'kpi-value');el('div',c,k.change,'kpi-delta '+k.direction);el('div',c,k.note,'kpi-subdelta')});
+  function head(t,cols){var r=el('tr',el('thead',t));cols.forEach(function(c){el('th',r,c)});return el('tbody',t)}
+  each('[data-table]',function(t){var x=d.tables[t.getAttribute('data-table')],b=head(t,x.columns);
+    x.rows.forEach(function(r){var tr=el('tr',b,null,r['class']);r.cells.forEach(function(c){el('td',tr,num(c.v),c.c)})})});
+  each('[data-weekly]',function(t){var w=d.weekly,b=head(t,['Metric'].concat(w.rows.map(function(r){return r[0]})));
+    w.columns.slice(1).forEach(function(m,i){var tr=el('tr',b);el('td',tr,m);w.rows.forEach(function(r){el('td',tr,num(r[i+1]))})})});
+  each('[data-chart]',function(h){var c=d.charts[h.getAttribute('data-chart')],max=Math.max.apply(null,c.rows.map(function(r){return r[1]}));
+    c.rows.forEach(function(r){var row=el('div',h,null,'bar-row'),l=el('div',row,r[0],'bar-month');if(c.labelStyle)l.setAttribute('style',c.labelStyle);
+      var f=el('div',el('div',row,null,'bar-track'),num(r[1]),'bar-fill'+(r[2]?' '+r[2]:''));f.style.width=Math.max(7,Math.round(100*r[1]/max))+'%';
+      el('div',row,num(r[1]),'bar-val')})});
+  each('.conv-section',function(s){var r=s.querySelector('.conv-rate'),f=s.querySelector('.conv-fill');if(r&&f)f.style.width=r.textContent});
+  each('[data-delivered]',function(h){d.delivered.forEach(function(x){rich(el('div',h),x)})});
+  each('[data-donut]',function(h){var n=d.donut,NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+    function a(e,o){for(var k in o)e.setAttribute(k,o[k]);return e}
+    a(svg,{width:120,height:120,viewBox:'0 0 120 120',style:'flex-shrink:0'});h.appendChild(svg);
+    var sum=n.channels.reduce(function(t,c){return t+c[1]},0),at=0;
+    function pt(f){var r=2*Math.PI*f;return (60+55*Math.sin(r)).toFixed(1)+','+(60-55*Math.cos(r)).toFixed(1)}
+    n.channels.forEach(function(c){var f=c[1]/sum;svg.appendChild(a(document.createElementNS(NS,'path'),
+      {d:'M60,60 L'+pt(at)+' A55,55 0 '+(f>0.5?1:0)+',1 '+pt(at+f)+' Z',fill:c[3]}));at+=f});
+    svg.appendChild(a(document.createElementNS(NS,'circle'),{cx:60,cy:60,r:32,fill:'white'}));
+    var lg=el('div',h,null,'donut-legend');
+    n.channels.forEach(function(c){var i=el('div',lg,null,'legend-item');el('div',i,null,'legend-dot').style.background=c[2];i.appendChild(document.createTextNode(c[0]));el('div',i,num(c[1]),'legend-val')});
+    var t=el('div',lg,'Total','legend-item');t.setAttribute('style','border-top:1px solid var(--grey-fill);padding-top:0.5rem;margin-top:0.25rem;font-weight:700;color:var(--black-beauty)');el('div',t,num(n.total),'legend-val')});
+})();
+</script><script>
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 55); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('section[id]').forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
